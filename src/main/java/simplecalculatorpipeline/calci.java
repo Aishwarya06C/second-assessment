@@ -4,7 +4,7 @@ public class calci {
 
 
 
- int unused = 100; // Deliberate code smell
+ private int unused = 100;
 
     public int add(int a, int b) {
         return a + b;
