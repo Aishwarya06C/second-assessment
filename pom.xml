@@ -10,8 +10,8 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <sonar.projectKey>jts</sonar.projectKey>
-        <sonar.projectName>jts</sonar.projectName>
+        <sonar.projectKey>second assessment</sonar.projectKey>
+        <sonar.projectName>second-assessment</sonar.projectName>
         <sonar.host.url>http://localhost:9000</sonar.host.url>
     </properties>
 
