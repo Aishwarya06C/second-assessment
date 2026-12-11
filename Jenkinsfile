@@ -7,14 +7,6 @@ pipeline {
     }
 
     stages {
-
-        stage('SCM Synchronization') {
-            steps {
-                echo 'Fetching source code from GitHub'
-                checkout scm
-            }
-        }
-
         stage('Static Verification') {
             steps {
                 echo 'Validating Maven project'
@@ -27,7 +19,6 @@ pipeline {
                 echo 'Compiling and executing JUnit tests'
                 sh 'mvn clean package'
             }
-
             post {
                 always {
                     junit '**/target/surefire-reports/*.xml'
@@ -38,9 +29,8 @@ pipeline {
         stage('SonarQube Analysis') {
             steps {
                 echo 'Starting SonarQube analysis'
-
                 withSonarQubeEnv('SonarQube-Local') {
-                    sh 'mvn sonar:sonar'
+                    sh 'mvn sonar:sonar -Dsonar.projectKey=second-assessment'
                 }
             }
         }
@@ -50,7 +40,6 @@ pipeline {
         success {
             echo 'Build and SonarQube analysis completed!'
         }
-
         failure {
             echo 'Pipeline failed. Check Console Output.'
         }
